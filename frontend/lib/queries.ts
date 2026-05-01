@@ -8,7 +8,7 @@ export async function getTodayStories(): Promise<Story[]> {
     .from("stories")
     .select("*, content_briefs(*)")
     .gte("scraped_at", startOfDay)
-    .order("score", { ascending: false });
+    .order("published_at", { ascending: false });
 
   if (error) throw error;
   return data as Story[];
